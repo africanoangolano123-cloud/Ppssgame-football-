@@ -1,0 +1,29 @@
+name: Compilar Battle Zone
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Converter imagens
+        run: |
+          pip install pillow
+          python convert_assets.py
+
+      - name: Compilar com PSPSDK
+        run: docker run --rm -v "$PWD:/src" -w /src pspdev/pspdev:latest make
+
+      - name: Guardar EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: BattleZone-PSP
+          path: EBOOT.PBP
