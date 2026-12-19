@@ -80,6 +80,11 @@ static void init_gu(void)
     sceGuEnable(GU_SCISSOR_TEST);
     sceGuFrontFace(GU_CW);
     sceGuShadeModel(GU_SMOOTH);
+    sceGuDisable(GU_DEPTH_TEST);
+    sceGuDisable(GU_ALPHA_TEST);
+    sceGuDisable(GU_CULL_FACE);
+    sceGuDisable(GU_LIGHTING);
+    sceGuDisable(GU_CLIP_PLANES);
     sceGuFinish();
     sceGuSync(0, 0);
     sceDisplayWaitVblankStart();
@@ -108,6 +113,12 @@ static void draw_image(const unsigned char *img)
     sceGuTexImage(0, 512, 512, 512, img);
     sceGuTexFunc(GU_TFX_REPLACE, GU_TCC_RGBA);
     sceGuTexFilter(GU_LINEAR, GU_LINEAR);
+    sceGuTexScale(1.0f, 1.0f);
+    sceGuTexOffset(0.0f, 0.0f);
+    sceGuTexWrap(GU_CLAMP, GU_CLAMP);
+    sceGuAmbientColor(0xffffffff);
+    sceGuTexFlush();
+    sceGuTexSync();
 
     TVertex *v = (TVertex *)sceGuGetMemory(2 * sizeof(TVertex));
     v[0].u = 0.0f;           v[0].v = 0.0f;

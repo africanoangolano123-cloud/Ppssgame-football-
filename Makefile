@@ -1,5 +1,5 @@
 TARGET = BattleZone
-OBJS = main.o
+OBJS = battlezone.o
 
 CFLAGS = -O2 -G0 -Wall
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
@@ -17,4 +17,4 @@ PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
 
 # recompila o main.o quando as imagens mudam (elas vao dentro do EBOOT)
-main.o: assets/capa.raw assets/capa_loading.raw assets/menu.raw assets/selecao_animes.raw assets/start.raw
+battlezone.o: assets/capa.raw assets/capa_loading.raw assets/menu.raw assets/selecao_animes.raw assets/start.raw
